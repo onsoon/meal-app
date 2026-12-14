@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>오늘 뭐 먹지? · 부산중앙고 급식</title>
+  <meta name="description" content="부산중앙고등학교 급식 메뉴를 날짜별로 보여주는 예시 웹앱" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍱</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="school">🏫 부산중앙고등학교</p>
+      <h1>오늘 뭐 먹지? <span class="wave">🍱</span></h1>
+      <p class="sub">날짜를 고르면 그날의 급식 메뉴를 보여줘요</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 날짜 이동 -->
+    <section class="date-bar" aria-label="날짜 선택">
+      <button id="prevDay" class="nav-btn" aria-label="이전 날">◀</button>
+      <div class="date-center">
+        <label for="datePicker" class="date-label" id="dateLabel">-</label>
+        <input type="date" id="datePicker" />
+      </div>
+      <button id="nextDay" class="nav-btn" aria-label="다음 날">▶</button>
+    </section>
+
+    <nav class="week" id="weekStrip" aria-label="이번 주"></nav>
+
+    <div class="toolbar">
+      <button id="todayBtn" class="chip-btn">📅 오늘</button>
+      <span id="sourceBadge" class="badge">불러오는 중…</span>
+    </div>
+
+    <!-- 알레르기 선택 -->
+    <details class="allergy-box">
+      <summary>⚠️ 내 알레르기 표시하기 <small id="myAllergyCount"></small></summary>
+      <p class="hint">체크한 알레르기 재료가 들어간 메뉴는 빨간색으로 표시돼요. (이 기기에만 저장)</p>
+      <div id="allergyList" class="allergy-list"></div>
+    </details>
+
+    <!-- 급식 카드 -->
+    <section id="meals" class="meals" aria-live="polite"></section>
+
+    <!-- 설정 -->
+    <details class="settings">
+      <summary>⚙️ 선생님/개발자용 설정</summary>
+      <p class="hint">
+        NEIS 인증키가 없어도 하루치 급식은 조회돼요. 키가 있다면 여기에 넣어 보세요.
+        키는 <b>이 브라우저(localStorage)에만</b> 저장되고 코드나 GitHub에는 올라가지 않아요.
+      </p>
+      <div class="key-row">
+        <input id="apiKey" type="password" placeholder="NEIS 인증키 (선택)" autocomplete="off" />
+        <button id="saveKey" class="chip-btn">저장</button>
+      </div>
+      <label class="check"><input type="checkbox" id="forceSample" /> 예시 데이터로만 보기 (수업 시연용)</label>
+    </details>
+  </main>
+
+  <footer class="footer">
+    자료: <a href="https://open.neis.go.kr" target="_blank" rel="noopener">NEIS 교육정보 개방 포털</a> 급식식단정보 ·
+    부산광역시교육청(C10) · 학교코드 7150107<br />
+    이 웹앱은 수업용 예시입니다. 실제 급식은 학교 사정에 따라 바뀔 수 있어요.
+  </footer>
+
+  <script src="sample-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
