@@ -134,3 +134,18 @@ summary { cursor: pointer; font-weight: 700; }
   .day b { font-size: 16px; }
   .nutri ul { columns: 1; }
 }
+
+/* ===== 하단 법적 고지 푸터 ===== */
+.legal-foot { padding-top: 0; }
+.footer + .legal-foot { margin-top: -24px; }
+.legal-foot a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; font-size: 14px; }
+.legal-foot .dot { color: var(--muted); margin: 0 8px; }
+.legal-foot .copy { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+
+/* ===== 개인정보처리방침 · 이용약관 페이지 ===== */
+.legal { max-width: 720px; margin: 0 auto; padding: 32px 20px 16px; line-height: 1.7; }
+.legal h1 { font-size: 26px; margin: 12px 0 4px; }
+.legal h2 { font-size: 17px; margin: 24px 0 6px; }
+.legal .muted { color: var(--muted); font-size: 14px; }
+.legal a { color: var(--brand); }
+.legal ul { padding-left: 20px; }
